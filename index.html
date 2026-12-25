@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quiz gratuito para aprender a reconhecer golpes por ligação, mensagem, e-mail e redes sociais.">
+  <title>É golpe ou não é?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="marca">É golpe ou não é?</p>
+    <button type="button" class="link" id="abrir-ajuda">Caí em um golpe</button>
+    <div class="ajustes" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="diminuir" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="aumentar" aria-label="Aumentar a letra">A+</button>
+      <button type="button" id="contraste" aria-pressed="false">Contraste</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tela 1: início -->
+    <section id="tela-inicio" class="tela">
+      <h1 tabindex="-1">Não caia no papo do Raul</h1>
+      <p>"Raul" é a gíria para quem vive de aplicar golpes. Ela ficou famosa com a série RAULS, da Netflix.</p>
+      <p>E o Raul de hoje não usa só número desconhecido: ele invade o perfil do seu amigo, imita a voz da sua mãe e sabe o seu CPF.</p>
+      <p>São <span id="total"></span> situações. Diga se cada uma é golpe ou é segura, sem limite de tempo.</p>
+      <form id="form-inicio">
+        <label for="nome">Seu primeiro nome</label>
+        <input id="nome" type="text" maxlength="30" autocomplete="given-name" required>
+        <p class="aviso" id="aviso-dados"></p>
+        <button type="submit" class="principal">Começar</button>
+      </form>
+    </section>
+
+    <!-- Tela 2: quiz -->
+    <section id="tela-quiz" class="tela" hidden>
+      <p id="progresso"></p>
+      <progress id="barra" aria-hidden="true" value="0"></progress>
+      <h1 tabindex="-1" id="titulo-pergunta">É golpe ou é segura?</h1>
+      <p id="contexto"></p>
+      <div class="mensagem">
+        <p class="canal" id="canal"></p>
+        <p class="remetente" id="remetente"></p>
+        <p id="texto-mensagem"></p>
+      </div>
+      <button type="button" class="secundario" id="ouvir" hidden>Ouvir</button>
+      <div id="respostas" class="respostas">
+        <button type="button" class="golpe" data-resposta="golpe">É golpe</button>
+        <button type="button" class="seguro" data-resposta="seguro">É segura</button>
+      </div>
+      <div id="explicacao" tabindex="-1" hidden>
+        <h2 id="resultado-resposta"></h2>
+        <ul id="sinais"></ul>
+        <div class="sabia">
+          <h3>Você sabia?</h3>
+          <p id="sabia"></p>
+        </div>
+        <p><strong>O que fazer:</strong> <span id="dica"></span></p>
+        <button type="button" class="principal" id="proxima"></button>
+        <button type="button" class="secundario" id="desfazer">Toquei errado, responder de novo</button>
+      </div>
+    </section>
+
+    <!-- Tela 3: resultado -->
+    <section id="tela-resultado" class="tela" hidden>
+      <h1 tabindex="-1" id="titulo-resultado"></h1>
+      <p id="mensagem-resultado"></p>
+      <div id="revisao"></div>
+      <h2>Faça hoje: 5 proteções grátis</h2>
+      <ol>
+        <li><strong>WhatsApp:</strong> em Configurações, Conta, ative a confirmação em duas etapas. Depois, confira os "Aparelhos conectados".</li>
+        <li><strong>Instagram:</strong> na Central de Contas, em Senha e segurança, ative a autenticação de dois fatores. Ela dificulta a invasão do seu perfil.</li>
+        <li><strong>Banco:</strong> diminua o limite do Pix no aplicativo, principalmente à noite.</li>
+        <li><strong>CPF:</strong> no site do Banco Central, veja no Registrato as contas abertas no seu nome. No BC Protege+, você bloqueia a abertura de novas contas.</li>
+        <li><strong>Família:</strong> combinem uma palavra secreta para pedidos de dinheiro.</li>
+      </ol>
+      <a class="principal" id="link-feedback" target="_blank" rel="noopener" hidden>Dar minha opinião</a>
+      <button type="button" class="secundario" id="recomecar">Fazer de novo</button>
+    </section>
+
+    <!-- Tela 4: ajuda -->
+    <section id="tela-ajuda" class="tela" hidden>
+      <h1 tabindex="-1">Caí em um golpe, e agora?</h1>
+      <p>Não tenha vergonha: acontece com muita gente. O importante é agir rápido.</p>
+      <ol>
+        <li><strong>Avise o seu banco.</strong> Use o aplicativo ou o telefone atrás do cartão. Se foi por Pix, peça a devolução pelo MED (Mecanismo Especial de Devolução). O dinheiro nem sempre volta, mas quanto antes pedir, maior a chance. O prazo é de até 80 dias.</li>
+        <li><strong>Troque suas senhas</strong> e bloqueie o cartão, se passou os dados dele.</li>
+        <li><strong>Guarde as provas:</strong> prints da conversa, comprovantes, números e links.</li>
+        <li><strong>Faça um boletim de ocorrência</strong> na delegacia ou no site da Polícia Civil do seu estado.</li>
+        <li><strong>Avise parentes e amigos</strong>, principalmente se perdeu o acesso ao WhatsApp ou ao Instagram, para ninguém cair no seu nome. Para recuperar o Instagram, digite no navegador: instagram.com/hacked</li>
+        <li><strong>Está em perigo ou sendo ameaçado agora?</strong> Ligue 190.</li>
+      </ol>
+      <button type="button" class="principal" id="fechar-ajuda">Voltar</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto de extensão universitária. As situações são simulações criadas para ensino. Sem vínculo com a Netflix.</p>
+  </footer>
+
+  <script src="perguntas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
