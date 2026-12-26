@@ -39,13 +39,13 @@ const PERGUNTAS = [
   {
     tema: "Convite de festa com código",
     canal: "WhatsApp",
-    contexto: "Um primo, contato salvo, diz que você está na lista de uma festa e passa o contato da organização. Você chama, e respondem:",
-    remetente: "Organização da festa",
-    mensagem: "Oi! Seu nome está na lista. Para confirmar a presença, enviei um código de 6 números por SMS. Me passa ele aqui?",
+    contexto: "Seu primo manda o convite abaixo. Você abre o link, e a página da festa pede o seu nome e o seu telefone. Logo chega um SMS com um código de 6 números, e a página pede para você digitar esse código para confirmar a presença.",
+    remetente: "Primo Diego (contato salvo)",
+    mensagem: "Fala! Vou fazer 30 anos e quero você lá! Confirma sua presença no site da festa: http://festa-do-diego.example",
     resposta: "golpe",
-    sinais: ["Pede um código que chegou no seu celular.", "Nenhuma festa precisa desse código para confirmar presença."],
-    sabia: "O convite parece verdadeiro porque vem de um conhecido, que pode ter caído no mesmo golpe. O código é o do seu WhatsApp: quem recebe toma a sua conta e chama os seus contatos.",
-    dica: "Não passe o código. Ligue para o seu primo e avise que a conta dele pode ter sido invadida."
+    sinais: ["A página pede um código que chegou no seu celular por SMS.", "Nenhuma festa precisa desse código para confirmar presença."],
+    sabia: "Receber convite por link é normal. O problema é o código: ele é o do seu WhatsApp, e quem recebe toma a sua conta. Depois, manda o mesmo convite para os seus contatos, como pode ter acontecido com o seu primo.",
+    dica: "Não digite o código. Ligue para o seu primo, pergunte se a festa é real e avise que a conta dele pode ter sido invadida."
   },
   {
     tema: "Amigo vendendo uma bicicleta",
