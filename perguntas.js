@@ -1,18 +1,18 @@
 // Situações do quiz. Para mudar o conteúdo do site, edite só este arquivo.
 // canal: por onde a situação chega (Ligação, WhatsApp, Instagram, E-mail...)
-// resposta: "golpe" ou "seguro"
+// resposta: "golpe" (os sinais já bastam), "suspeito" (só confirmando) ou "seguro"
 // sabia: uma informação que pouca gente conhece sobre o assunto
 const PERGUNTAS = [
   {
     tema: "Conhecido vendendo tudo nos stories",
     canal: "Instagram",
     contexto: "Um amigo que você segue há anos posta nos stories, no perfil de sempre dele:",
-    remetente: "Seu amigo Rafael (perfil verdadeiro)",
+    remetente: "Seu amigo Rafael (perfil de sempre)",
     mensagem: "Gente, tô de mudança e vendendo tudo! Geladeira R$ 600, TV R$ 450, sofá R$ 300. Muita gente chamando, então só seguro com Pix. Me chama no direct!",
-    resposta: "golpe",
+    resposta: "suspeito",
     sinais: ["Pede Pix antes de você ver o produto.", "Preço baixo e pressa: \"muita gente chamando\".", "Só quer conversar pelo direct."],
-    sabia: "O perfil é mesmo do seu amigo, mas foi invadido. O golpista costuma desativar os comentários para ninguém avisar os outros.",
-    dica: "Ligue para a pessoa fora do Instagram antes de pagar."
+    sabia: "Pode ser mesmo o seu amigo, ou o perfil dele pode ter sido invadido. Quem invade costuma desativar os comentários, para ninguém avisar os outros.",
+    dica: "Ligue para ele fora do Instagram e peça para ver os produtos. Se confirmar, tudo bem. Se não conseguir falar, não pague."
   },
   {
     tema: "Contato salvo pedindo dinheiro",
@@ -20,10 +20,10 @@ const PERGUNTAS = [
     contexto: "Na mesma conversa de sempre, com a foto e o número de sempre, sua amiga escreve:",
     remetente: "Mari (contato salvo)",
     mensagem: "Amiga, tá por aí? Meu limite do Pix acabou e preciso pagar a oficina agora. Consegue R$ 480 pra mim? À noite te devolvo. Vou mandar a chave do mecânico. Não consigo atender, tô em reunião.",
-    resposta: "golpe",
+    resposta: "suspeito",
     sinais: ["A chave Pix é de outra pessoa.", "Diz que não pode atender.", "Precisa ser agora."],
     sabia: "Quem invade a conta por um aparelho conectado pode ler as conversas antigas e imitar o jeito da pessoa escrever.",
-    dica: "Faça uma ligação comum, sem ser pelo WhatsApp. Se não atender, espere. Não faça o Pix."
+    dica: "Ela pode mesmo estar precisando. Faça uma ligação comum, sem ser pelo WhatsApp, e só mande o Pix depois de ouvir a confirmação dela."
   },
   {
     tema: "Irmã pedindo dinheiro",
@@ -63,9 +63,9 @@ const PERGUNTAS = [
     canal: "WhatsApp",
     contexto: "Você tem um processo na Justiça. Chega uma mensagem com a foto do seu advogado, o seu nome completo e o número certo do processo:",
     remetente: "Dr. Paulo – Novo número do escritório",
-    mensagem: "Ótima notícia: ganhamos! Seu valor de R$ 18.450 foi liberado. Para receber hoje, falta só pagar as custas de R$ 890 por Pix.",
+    mensagem: "Ótima notícia: ganhamos! Seu valor de R$ 18.450 foi liberado. Para receber hoje, falta só pagar as custas de R$ 890 por Pix, na conta da minha assistente. Não ligue no número antigo, ele foi desativado.",
     resposta: "golpe",
-    sinais: ["Cobra antes para liberar um dinheiro.", "Número diferente do que você conhecia.", "Prazo: precisa ser hoje."],
+    sinais: ["Cobra antes para liberar um dinheiro.", "Pede para você não ligar no número que conhecia.", "O Pix vai para a conta de outra pessoa."],
     sabia: "Muitos processos podem ser consultados por qualquer pessoa. Saber os seus dados não prova que é o seu advogado.",
     dica: "Ligue para o escritório no número antigo. A OAB também tem o ConfirmADV, um serviço para conferir se é mesmo o advogado."
   },
@@ -74,9 +74,9 @@ const PERGUNTAS = [
     canal: "Ligação",
     contexto: "Caem R$ 300 na sua conta. Você confere no extrato, e o dinheiro entrou mesmo. Logo depois, alguém liga:",
     remetente: "Pessoa educada, pedindo desculpas",
-    mensagem: "Errei um número da chave e mandei para você. Pode me devolver, por favor? Só que faz nesta outra chave, porque aquela conta está com problema.",
+    mensagem: "Errei um número da chave e mandei para você. Pode me devolver, por favor? Não usa o botão de devolver do aplicativo, que dá erro. Faz um Pix novo, nesta outra chave.",
     resposta: "golpe",
-    sinais: ["Pede a devolução em outra chave.", "Dá uma desculpa para não usar a conta de origem."],
+    sinais: ["Pede a devolução em outra chave.", "Não quer que você use o botão de devolver, que é o caminho seguro."],
     sabia: "É o golpe da devolução em dobro: você devolve em outra conta, e o golpista ainda reclama no banco para tirar o valor da sua. Você perde duas vezes.",
     dica: "Abra esse Pix no extrato e use a opção de devolver do próprio aplicativo. Assim o dinheiro volta para a conta de onde saiu."
   },
@@ -108,10 +108,10 @@ const PERGUNTAS = [
     contexto: "Chega a fatura da sua internet, com seu nome, endereço e valor corretos. No aplicativo do banco, antes de pagar, aparece:",
     remetente: "Tela de confirmação do pagamento",
     mensagem: "Valor: R$ 99,90. Vencimento: dia 10. Quem vai receber: J. R. Souza Pagamentos.",
-    resposta: "golpe",
-    sinais: ["Quem recebe não é a empresa de internet.", "O resto está certo justamente para você não conferir."],
-    sabia: "O boleto pode ser idêntico ao verdadeiro, com o seu nome e tudo. O nome de quem recebe, na tela do banco, é o que mais entrega o golpe.",
-    dica: "Leia sempre o nome de quem vai receber. Na dúvida, pegue o boleto no site ou aplicativo da empresa."
+    resposta: "suspeito",
+    sinais: ["Quem recebe não é a empresa de internet.", "Os dados certos não provam que o boleto é verdadeiro."],
+    sabia: "O boleto pode ser idêntico ao verdadeiro, com o seu nome e tudo. Mas algumas empresas usam outra para cobrar, então um nome diferente pede conferência, e não certeza.",
+    dica: "Não pague ainda. Abra o site ou aplicativo da empresa e compare o boleto, ou ligue e pergunte se aquele nome está certo."
   },
   {
     tema: "Imposto de uma compra internacional",
@@ -130,9 +130,9 @@ const PERGUNTAS = [
     contexto: "Chega um áudio no WhatsApp da sua mãe, no número de sempre. A voz é igualzinha à dela:",
     remetente: "Mãe (contato salvo)",
     mensagem: "Filho, bati o carro, mas estou bem. Preciso de R$ 1.500 agora para o guincho e o conserto do outro carro. Manda nesta chave do rapaz. Não conta para o seu pai, que ele vai ficar nervoso.",
-    resposta: "golpe",
+    resposta: "suspeito",
     sinais: ["Pede segredo, para você não confirmar com ninguém.", "A chave é de outra pessoa.", "Usa susto e urgência."],
     sabia: "Com inteligência artificial, dá para imitar uma voz a partir de áudios e vídeos publicados. Número certo e voz certa já não são prova.",
-    dica: "Combine hoje com a família uma palavra secreta para emergências. Quem não souber a palavra não é da família."
+    dica: "Ela pode mesmo ter batido o carro. Ligue para ela ou para alguém que esteja perto. Para o futuro, combinem uma palavra secreta de emergência."
   }
 ];

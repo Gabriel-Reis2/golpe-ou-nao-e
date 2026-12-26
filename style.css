@@ -6,6 +6,7 @@
   --verde: #0b5d47;
   --vermelho: #a32318;
   --linha: #b9c6c0;
+  --ambar: #7a4a00;
   --sobre-cor: #ffffff;
   --foco: #1a66d1;
 }
@@ -19,6 +20,7 @@
   --verde: #ffe14d;
   --vermelho: #ffb4a8;
   --linha: #ffffff;
+  --ambar: #ffffff;
   --sobre-cor: #000000;
   --foco: #6ec1ff;
 }
@@ -108,6 +110,7 @@ button, a.principal {
 
 .principal, .seguro { background: var(--verde); color: var(--sobre-cor); }
 .golpe { background: var(--vermelho); color: var(--sobre-cor); }
+.suspeito { background: var(--ambar); color: var(--sobre-cor); }
 .secundario { background: transparent; color: var(--verde); border-color: var(--verde); margin-top: .75rem; }
 
 button.link {
@@ -138,4 +141,4 @@ button.link {
 .sabia h3 { margin: 0 0 .25rem; font-size: 1.25rem; color: var(--verde); }
 .sabia p { margin: 0; }
 
-.respostas { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.respostas { display: grid; gap: .75rem; }

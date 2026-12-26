@@ -21,7 +21,7 @@ function lerEmVozAlta() {
   if (el("ouvir").textContent === "Parar") return pararVoz();
   const p = PERGUNTAS[atual];
   const texto = el("explicacao").hidden
-    ? [p.contexto, p.mensagem, "É golpe ou é segura?"]
+    ? [p.contexto, p.mensagem, "É golpe, pode ser golpe ou não é golpe?"]
     : [el("resultado-resposta").textContent, ...p.sinais, "Você sabia?", p.sabia, "O que fazer:", p.dica];
   const fala = new SpeechSynthesisUtterance(texto.join(" "));
   fala.lang = "pt-BR";
@@ -85,14 +85,34 @@ function mostrarPergunta() {
   el("explicacao").hidden = true;
 }
 
+// Texto mostrado conforme a resposta certa e a que a pessoa escolheu
+const ACERTO = {
+  golpe: "Você acertou! É golpe.",
+  suspeito: "Você acertou! Pode ser golpe: só confirmando para saber.",
+  seguro: "Você acertou! Não é golpe."
+};
+const ERRO = {
+  golpe: {
+    suspeito: "Quase! Desconfiar já protege você, mas aqui os sinais bastam: é golpe.",
+    seguro: "Cuidado! É golpe."
+  },
+  suspeito: {
+    golpe: "Quase! Pode ser golpe, mas também pode ser verdade. Só confirmando.",
+    seguro: "Cuidado! Ainda não dá para confiar. Pode ser golpe."
+  },
+  seguro: {
+    golpe: "Não foi dessa vez. Não é golpe.",
+    suspeito: "Desconfiar é bom, mas aqui os sinais são bons. Não é golpe."
+  }
+};
+
 function responder(resposta) {
   const p = PERGUNTAS[atual];
   pararVoz();
   const acertou = resposta === p.resposta;
   if (!acertou) erros.push(p);
 
-  const certa = p.resposta === "golpe" ? "É golpe." : "É segura.";
-  el("resultado-resposta").textContent = (acertou ? "Você acertou! " : "Não foi dessa vez. ") + certa;
+  el("resultado-resposta").textContent = acertou ? ACERTO[p.resposta] : ERRO[p.resposta][resposta];
   el("sinais").replaceChildren(...p.sinais.map((sinal) => {
     const li = document.createElement("li");
     li.textContent = sinal;

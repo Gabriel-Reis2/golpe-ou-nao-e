@@ -24,7 +24,7 @@
       <h1 tabindex="-1">Não caia no papo do Raul</h1>
       <p>"Raul" é a gíria para quem vive de aplicar golpes. Ela ficou famosa com a série RAULS, da Netflix.</p>
       <p>E o Raul de hoje não usa só número desconhecido: ele invade o perfil do seu amigo, imita a voz da sua mãe e sabe o seu CPF.</p>
-      <p>São <span id="total"></span> situações. Diga se cada uma é golpe ou é segura, sem limite de tempo.</p>
+      <p>São <span id="total"></span> situações. Em cada uma, diga se é golpe, se pode ser golpe ou se não é. Não há limite de tempo.</p>
       <form id="form-inicio">
         <label for="nome">Seu primeiro nome</label>
         <input id="nome" type="text" maxlength="30" autocomplete="given-name" required>
@@ -37,7 +37,7 @@
     <section id="tela-quiz" class="tela" hidden>
       <p id="progresso"></p>
       <progress id="barra" aria-hidden="true" value="0"></progress>
-      <h1 tabindex="-1" id="titulo-pergunta">É golpe ou é segura?</h1>
+      <h1 tabindex="-1" id="titulo-pergunta">É golpe ou não é?</h1>
       <p id="contexto"></p>
       <div class="mensagem">
         <p class="canal" id="canal"></p>
@@ -47,7 +47,8 @@
       <button type="button" class="secundario" id="ouvir" hidden>Ouvir</button>
       <div id="respostas" class="respostas">
         <button type="button" class="golpe" data-resposta="golpe">É golpe</button>
-        <button type="button" class="seguro" data-resposta="seguro">É segura</button>
+        <button type="button" class="suspeito" data-resposta="suspeito">Pode ser golpe</button>
+        <button type="button" class="seguro" data-resposta="seguro">Não é golpe</button>
       </div>
       <div id="explicacao" tabindex="-1" hidden>
         <h2 id="resultado-resposta"></h2>

@@ -9,7 +9,7 @@ Projeto da disciplina Atividade Extensionista II, área de Computação da Unint
 
 ## Funcionalidades
 
-- Quiz com 12 situações, com sinais de alerta, um "Você sabia?" e o que fazer após cada resposta
+- Quiz com 12 situações e três respostas ("É golpe", "Pode ser golpe" e "Não é golpe"), com sinais de alerta, um "Você sabia?" e o que fazer após cada resposta
 - Resultado final com o que revisar e 5 proteções gratuitas para ativar
 - Página "Caí em um golpe, e agora?"
 - Acessibilidade: letra ajustável, alto contraste, leitura em voz alta e correção de toque errado
