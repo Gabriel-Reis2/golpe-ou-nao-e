@@ -10,7 +10,7 @@ const PERGUNTAS = [
     remetente: "Seu amigo Rafael (perfil de sempre)",
     mensagem: "Gente, tô de mudança e vendendo tudo! Geladeira R$ 600, TV R$ 450, sofá R$ 300. Muita gente chamando, então só seguro com Pix. Me chama no direct!",
     resposta: "suspeito",
-    sinais: ["Pede Pix antes de você ver o produto.", "Preço baixo e pressa: \"muita gente chamando\".", "Só quer conversar pelo direct."],
+    sinais: ["Pede Pix antes de você ver o produto.", "Preço baixo e pressa: \"muita gente chamando\".", "Mas amigos também vendem coisas assim, então só isso não prova."],
     sabia: "Pode ser mesmo o seu amigo, ou o perfil dele pode ter sido invadido. Quem invade costuma desativar os comentários, para ninguém avisar os outros.",
     dica: "Ligue para ele fora do Instagram e peça para ver os produtos. Se confirmar, tudo bem. Se não conseguir falar, não pague."
   },
@@ -37,15 +37,15 @@ const PERGUNTAS = [
     dica: "Transforme isso em hábito: pediu dinheiro, você liga. Quem é de verdade entende."
   },
   {
-    tema: "Convite de aniversário com código",
+    tema: "Convite de festa com código",
     canal: "WhatsApp",
-    contexto: "Um primo, contato salvo, manda um convite bonito com um link. A página pede o seu número e mostra um código para você digitar no WhatsApp:",
-    remetente: "Primo Diego (contato salvo)",
-    mensagem: "Vou fazer 30 anos e quero você lá! Confirma sua presença aqui: http://convite-do-diego.example",
+    contexto: "Um primo, contato salvo, diz que você está na lista de uma festa e passa o contato da organização. Você chama, e respondem:",
+    remetente: "Organização da festa",
+    mensagem: "Oi! Seu nome está na lista. Para confirmar a presença, enviei um código de 6 números por SMS. Me passa ele aqui?",
     resposta: "golpe",
-    sinais: ["Convite não precisa de código do WhatsApp.", "O link leva para fora do aplicativo.", "O primo pode ter caído no mesmo golpe antes."],
-    sabia: "Digitar esse código conecta o aparelho do golpista à sua conta. Seu WhatsApp continua funcionando, e você nem percebe.",
-    dica: "Abra o WhatsApp, vá em \"Aparelhos conectados\" e remova o que você não reconhecer."
+    sinais: ["Pede um código que chegou no seu celular.", "Nenhuma festa precisa desse código para confirmar presença."],
+    sabia: "O convite parece verdadeiro porque vem de um conhecido, que pode ter caído no mesmo golpe. O código é o do seu WhatsApp: quem recebe toma a sua conta e chama os seus contatos.",
+    dica: "Não passe o código. Ligue para o seu primo e avise que a conta dele pode ter sido invadida."
   },
   {
     tema: "Amigo vendendo uma bicicleta",
