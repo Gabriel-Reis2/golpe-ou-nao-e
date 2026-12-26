@@ -21,7 +21,7 @@ function lerEmVozAlta() {
   if (el("ouvir").textContent === "Parar") return pararVoz();
   const p = PERGUNTAS[atual];
   const texto = el("explicacao").hidden
-    ? [p.contexto, p.mensagem, "É golpe, pode ser golpe ou não é golpe?"]
+    ? [p.contexto, p.mensagem, p.depois || "", "É golpe, pode ser golpe ou não é golpe?"]
     : [el("resultado-resposta").textContent, ...p.sinais, "Você sabia?", p.sabia, "O que fazer:", p.dica];
   const fala = new SpeechSynthesisUtterance(texto.join(" "));
   fala.lang = "pt-BR";
@@ -81,6 +81,8 @@ function mostrarPergunta() {
   el("contexto").textContent = p.contexto;
   el("remetente").textContent = p.remetente;
   el("texto-mensagem").textContent = p.mensagem;
+  el("depois").textContent = p.depois || "";
+  el("depois").hidden = !p.depois;
   el("respostas").hidden = false;
   el("explicacao").hidden = true;
 }

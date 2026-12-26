@@ -1,1 +1,9 @@
 .claude/
+# Documentos da faculdade e dados pessoais ficam fora do GitHub
+*.pdf
+*.docx
+*.xlsx
+*.csv
+*.png
+*.jpg
+*.mp4

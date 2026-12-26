@@ -1,5 +1,6 @@
 // Situações do quiz. Para mudar o conteúdo do site, edite só este arquivo.
 // canal: por onde a situação chega (Ligação, WhatsApp, Instagram, E-mail...)
+// depois: (opcional) o que acontece depois da mensagem
 // resposta: "golpe" (os sinais já bastam), "suspeito" (só confirmando) ou "seguro"
 // sabia: uma informação que pouca gente conhece sobre o assunto
 const PERGUNTAS = [
@@ -39,9 +40,10 @@ const PERGUNTAS = [
   {
     tema: "Convite de festa com código",
     canal: "WhatsApp",
-    contexto: "Seu primo manda o convite abaixo. Você abre o link, e a página da festa pede o seu nome e o seu telefone. Logo chega um SMS com um código de 6 números, e a página pede para você digitar esse código para confirmar a presença.",
+    contexto: "Seu primo manda este convite:",
     remetente: "Primo Diego (contato salvo)",
     mensagem: "Fala! Vou fazer 30 anos e quero você lá! Confirma sua presença no site da festa: http://festa-do-diego.example",
+    depois: "Você abre o link, e a página da festa pede o seu nome e o seu telefone. Logo chega um SMS com um código de 6 números, e a página pede para você digitar esse código para confirmar a presença.",
     resposta: "golpe",
     sinais: ["A página pede um código que chegou no seu celular por SMS.", "Nenhuma festa precisa desse código para confirmar presença."],
     sabia: "Receber convite por link é normal. O problema é o código: ele é o do seu WhatsApp, e quem recebe toma a sua conta. Depois, manda o mesmo convite para os seus contatos, como pode ter acontecido com o seu primo.",
