@@ -132,7 +132,7 @@ function responder(resposta) {
 function mostrarResultado() {
   const total = PERGUNTAS.length;
   const acertos = total - erros.length;
-  el("titulo-resultado").textContent = `${nome}, você acertou ${acertos} de ${total}`;
+  el("titulo-resultado").textContent = `${nome.split(" ")[0]}, você acertou ${acertos} de ${total}`;
   el("mensagem-resultado").textContent =
     acertos === total ? "Excelente! Ajude outras pessoas: mostre este quiz para alguém da família." :
     acertos >= total * 0.7 ? "Muito bem! Veja abaixo o que vale revisar." :
@@ -158,15 +158,18 @@ function mostrarResultado() {
 // Eventos
 el("form-inicio").addEventListener("submit", (evento) => {
   evento.preventDefault();
-  nome = el("nome").value.trim();
-  if (!nome) {
-    el("nome").value = "";
+  nome = el("nome").value.trim().replace(/\s+/g, " ");
+  if (!nome.includes(" ")) {
+    el("nome").setCustomValidity("Escreva também o seu sobrenome.");
     el("nome").reportValidity();
     return;
   }
   registrarAcesso();
   iniciarQuiz();
 });
+
+// Limpa o aviso de sobrenome assim que a pessoa volta a digitar
+el("nome").addEventListener("input", () => el("nome").setCustomValidity(""));
 
 el("respostas").addEventListener("click", (evento) => {
   const resposta = evento.target.dataset.resposta;
@@ -212,7 +215,7 @@ el("total").textContent = PERGUNTAS.length;
 el("ouvir").hidden = !temVoz;
 mudarLetra(0);
 el("aviso-dados").textContent = URL_REGISTRO
-  ? "Ao começar, seu primeiro nome, a data e o horário serão registrados e usados como comprovação em um trabalho da faculdade."
+  ? "Ao começar, seu nome, a data e o horário serão registrados e usados como comprovação em um trabalho da faculdade."
   : "Versão de teste: seu nome não é enviado nem guardado.";
 
 if (URL_FEEDBACK) {

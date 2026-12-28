@@ -13,7 +13,7 @@ Projeto da disciplina Atividade Extensionista II, área de Computação da Unint
 - Resultado final com o que revisar e 5 proteções gratuitas para ativar
 - Página "Caí em um golpe, e agora?"
 - Acessibilidade: letra ajustável, alto contraste, leitura em voz alta e correção de toque errado
-- Registro do primeiro nome, data e horário de acesso, com aviso na tela inicial
+- Registro do nome, data e horário de acesso, com aviso na tela inicial
 - Link para o formulário de opinião
 
 ## Como testar
